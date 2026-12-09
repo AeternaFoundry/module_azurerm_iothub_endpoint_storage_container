@@ -10,14 +10,19 @@ Optional:
     - authentication_type
     - batch_frequency_in_seconds
     - connection_string
-    - connection_string_key_vault_id (alternative to connection_string - read from Key Vault instead)
-    - connection_string_key_vault_secret_name (alternative to connection_string - read from Key Vault instead)
+    - connection_string_key_vault_id (with connection_string_key_vault_secret_name, reads connection_string from Key Vault instead)
+    - connection_string_key_vault_secret_name (with connection_string_key_vault_id, reads connection_string from Key Vault instead)
     - encoding
     - endpoint_uri
     - file_name_format
     - identity_id
     - max_chunk_size_in_bytes
     - subscription_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +41,12 @@ EOT
     identity_id                             = optional(string)
     max_chunk_size_in_bytes                 = optional(number)
     subscription_id                         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

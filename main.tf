@@ -19,5 +19,15 @@ resource "azurerm_iothub_endpoint_storage_container" "iothub_endpoint_storage_co
   identity_id                = each.value.identity_id
   max_chunk_size_in_bytes    = each.value.max_chunk_size_in_bytes
   subscription_id            = each.value.subscription_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
