@@ -48,5 +48,13 @@ EOT
       update = optional(string)
     }))
   }))
+  validation {
+    condition = alltrue([
+      for k, v in var.iothub_endpoint_storage_containers : (
+        (v.connection_string_key_vault_id == null) == (v.connection_string_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both connection_string_key_vault_id and connection_string_key_vault_secret_name, or neither"
+  }
 }
 
